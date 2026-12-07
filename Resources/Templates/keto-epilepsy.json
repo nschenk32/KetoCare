@@ -1,0 +1,460 @@
+{
+  "id": "keto-epilepsy",
+  "name": "Keto diet & seizure care",
+  "summary": "Ketones, glucose, seizures, feeds and fluids, overnight pulse ox, carnitine labs, and a sick mode. Targets are left blank for your care team to set.",
+  "settings": {
+    "itemSingular": "Med",
+    "itemPlural": "Meds",
+    "modesTitle": "Sick mode",
+    "homeMetricKeys": [
+      "blood_ketones",
+      "spo2_low",
+      "seizures"
+    ],
+    "taskCategories": [
+      "Appointment",
+      "Labs",
+      "Check",
+      "Call",
+      "Other"
+    ],
+    "defaultTabs": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "kind": "home",
+        "title": "Home",
+        "icon": "house"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "kind": "items",
+        "title": "Meds",
+        "icon": "pills"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "kind": "metric",
+        "parameter": "blood_ketones",
+        "title": "Ketones",
+        "icon": "drop"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "kind": "modes",
+        "title": "Sick day",
+        "icon": "thermometer.medium"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000005",
+        "kind": "settings",
+        "title": "Settings",
+        "icon": "gearshape"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "key": "blood_ketones",
+      "name": "Blood ketones",
+      "kind": "number",
+      "unit": "mmol/L",
+      "group": "Keto",
+      "decimals": 1,
+      "icon": "drop",
+      "color": "#0090FF",
+      "chart": "line"
+    },
+    {
+      "key": "urine_ketones",
+      "name": "Urine ketones",
+      "kind": "choice",
+      "group": "Keto",
+      "choices": [
+        "Negative",
+        "Trace",
+        "Small",
+        "Moderate",
+        "Large"
+      ],
+      "icon": "drop.triangle"
+    },
+    {
+      "key": "glucose",
+      "name": "Blood glucose",
+      "kind": "number",
+      "unit": "mg/dL",
+      "group": "Keto",
+      "decimals": 0,
+      "icon": "drop.fill",
+      "color": "#E5484D"
+    },
+    {
+      "key": "weight",
+      "name": "Weight",
+      "kind": "number",
+      "unit": "kg",
+      "group": "Growth",
+      "decimals": 2,
+      "icon": "scalemass",
+      "chart": "points"
+    },
+    {
+      "key": "seizures",
+      "name": "Seizures",
+      "kind": "count",
+      "group": "Seizures",
+      "icon": "bolt.heart",
+      "color": "#8E4EC6",
+      "aggregation": "count",
+      "chart": "dailyBars"
+    },
+    {
+      "key": "rescue_med_given",
+      "name": "Rescue med given",
+      "kind": "count",
+      "group": "Seizures",
+      "icon": "cross.case",
+      "color": "#D6409F"
+    },
+    {
+      "key": "fluids",
+      "name": "Feeds / fluids",
+      "kind": "amount",
+      "unit": "mL",
+      "group": "Intake",
+      "decimals": 0,
+      "icon": "waterbottle",
+      "color": "#12A594",
+      "quickValues": [
+        60,
+        120,
+        240
+      ]
+    },
+    {
+      "key": "wet_diapers",
+      "name": "Wet diapers",
+      "kind": "count",
+      "group": "Output",
+      "icon": "humidity",
+      "color": "#3E63DD"
+    },
+    {
+      "key": "stools",
+      "name": "Stools",
+      "kind": "count",
+      "group": "Output",
+      "icon": "circle.dotted"
+    },
+    {
+      "key": "vomiting",
+      "name": "Vomiting",
+      "kind": "count",
+      "group": "Sick day",
+      "icon": "exclamationmark.triangle",
+      "color": "#F76B15"
+    },
+    {
+      "key": "temperature",
+      "name": "Temperature",
+      "kind": "number",
+      "unit": "°F",
+      "group": "Sick day",
+      "decimals": 1,
+      "icon": "thermometer.medium",
+      "color": "#F76B15",
+      "quickValues": []
+    },
+    {
+      "key": "spo2_avg",
+      "name": "SpO₂ average",
+      "kind": "number",
+      "unit": "%",
+      "group": "Overnight",
+      "decimals": 0,
+      "icon": "lungs",
+      "color": "#0090FF"
+    },
+    {
+      "key": "spo2_low",
+      "name": "SpO₂ lowest",
+      "kind": "number",
+      "unit": "%",
+      "group": "Overnight",
+      "decimals": 0,
+      "icon": "lungs.fill",
+      "color": "#E5484D",
+      "chart": "points"
+    },
+    {
+      "key": "minutes_low_o2",
+      "name": "Minutes under alarm",
+      "kind": "duration",
+      "unit": "min",
+      "group": "Overnight",
+      "decimals": 0,
+      "chart": "dailyBars",
+      "aggregation": "sum"
+    },
+    {
+      "key": "heart_rate_avg",
+      "name": "Heart rate average",
+      "kind": "number",
+      "unit": "bpm",
+      "group": "Overnight",
+      "decimals": 0,
+      "icon": "heart"
+    },
+    {
+      "key": "o2_flow",
+      "name": "Oxygen flow",
+      "kind": "number",
+      "unit": "L/min",
+      "group": "Overnight",
+      "decimals": 2,
+      "icon": "wind"
+    },
+    {
+      "key": "free_carnitine",
+      "name": "Free carnitine",
+      "kind": "number",
+      "unit": "µmol/L",
+      "group": "Labs",
+      "decimals": 0,
+      "icon": "testtube.2",
+      "chart": "points"
+    },
+    {
+      "key": "total_carnitine",
+      "name": "Total carnitine",
+      "kind": "number",
+      "unit": "µmol/L",
+      "group": "Labs",
+      "decimals": 0,
+      "icon": "testtube.2",
+      "chart": "points"
+    },
+    {
+      "key": "acylcarnitine",
+      "name": "Acylcarnitine",
+      "kind": "number",
+      "unit": "µmol/L",
+      "group": "Labs",
+      "decimals": 0,
+      "icon": "testtube.2",
+      "chart": "points"
+    },
+    {
+      "key": "acyl_free_ratio",
+      "name": "Acyl : free ratio",
+      "kind": "number",
+      "group": "Labs",
+      "decimals": 2,
+      "formula": "acylcarnitine / free_carnitine",
+      "icon": "divide",
+      "chart": "points"
+    },
+    {
+      "key": "height",
+      "name": "Height",
+      "kind": "number",
+      "unit": "cm",
+      "group": "Growth",
+      "decimals": 1,
+      "icon": "ruler",
+      "chart": "points"
+    },
+    {
+      "key": "head_circumference",
+      "name": "Head circumference",
+      "kind": "number",
+      "unit": "cm",
+      "group": "Growth",
+      "decimals": 1,
+      "icon": "circle.circle",
+      "chart": "points"
+    },
+    {
+      "key": "bmi",
+      "name": "BMI",
+      "kind": "number",
+      "unit": "kg/m²",
+      "group": "Growth",
+      "decimals": 1,
+      "formula": "weight / ((height / 100) * (height / 100))",
+      "icon": "figure",
+      "chart": "points"
+    }
+  ],
+  "modes": [
+    {
+      "name": "Sick mode",
+      "color": "#F76B15",
+      "icon": "thermometer.medium",
+      "checkInIntervalMinutes": 120,
+      "checkInMessage": "Log fluids, diapers and how he is doing.",
+      "rules": [
+        {
+          "metricKey": "fluids",
+          "intervalMinutes": 0,
+          "quickLog": true
+        },
+        {
+          "metricKey": "wet_diapers",
+          "intervalMinutes": 0,
+          "quickLog": true
+        },
+        {
+          "metricKey": "vomiting",
+          "intervalMinutes": 0,
+          "quickLog": true
+        },
+        {
+          "metricKey": "temperature",
+          "intervalMinutes": 240,
+          "quickLog": true
+        },
+        {
+          "metricKey": "blood_ketones",
+          "intervalMinutes": 240,
+          "quickLog": true
+        },
+        {
+          "metricKey": "glucose",
+          "intervalMinutes": 240,
+          "quickLog": true
+        },
+        {
+          "metricKey": "seizures",
+          "intervalMinutes": 0,
+          "quickLog": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ketone_target",
+      "section": "Ketones",
+      "prompt": "What blood ketone range did your keto team give you?",
+      "kind": "targetRange",
+      "metricKey": "blood_ketones",
+      "help": "Shown as a shaded band on the chart."
+    },
+    {
+      "id": "ketone_alert",
+      "section": "Ketones",
+      "prompt": "Below or above what ketone level should you act or call?",
+      "kind": "alertRange",
+      "metricKey": "blood_ketones",
+      "help": "Readings outside these show in red."
+    },
+    {
+      "id": "ketone_check",
+      "section": "Ketones",
+      "prompt": "How often should ketones be checked on a normal day?",
+      "kind": "reminderInterval",
+      "metricKey": "blood_ketones"
+    },
+    {
+      "id": "ketone_sick",
+      "section": "Ketones",
+      "prompt": "How often while sick?",
+      "kind": "modeRuleInterval",
+      "metricKey": "blood_ketones",
+      "modeName": "Sick mode"
+    },
+    {
+      "id": "glucose_unit",
+      "section": "Blood glucose",
+      "prompt": "Which glucose unit does your meter use?",
+      "kind": "unit",
+      "metricKey": "glucose",
+      "options": [
+        "mg/dL",
+        "mmol/L"
+      ]
+    },
+    {
+      "id": "glucose_alert",
+      "section": "Blood glucose",
+      "prompt": "Below what glucose level should you act or call?",
+      "kind": "alertLow",
+      "metricKey": "glucose"
+    },
+    {
+      "id": "glucose_sick",
+      "section": "Blood glucose",
+      "prompt": "How often should glucose be checked while sick?",
+      "kind": "modeRuleInterval",
+      "metricKey": "glucose",
+      "modeName": "Sick mode"
+    },
+    {
+      "id": "fluids_goal",
+      "section": "Fluids",
+      "prompt": "What daily fluid amount were you given, if any?",
+      "kind": "dailyGoal",
+      "metricKey": "fluids"
+    },
+    {
+      "id": "temp_unit",
+      "section": "Temperature",
+      "prompt": "Temperature unit",
+      "kind": "unit",
+      "metricKey": "temperature",
+      "options": [
+        "°F",
+        "°C"
+      ]
+    },
+    {
+      "id": "temp_alert",
+      "section": "Temperature",
+      "prompt": "Above what temperature should you call?",
+      "kind": "alertHigh",
+      "metricKey": "temperature"
+    },
+    {
+      "id": "spo2_alert",
+      "section": "Overnight",
+      "prompt": "What oxygen level is the pulse ox alarm set to?",
+      "kind": "alertLow",
+      "metricKey": "spo2_low"
+    },
+    {
+      "id": "weight_unit",
+      "section": "Growth",
+      "prompt": "Weight unit",
+      "kind": "unit",
+      "metricKey": "weight",
+      "help": "BMI is calculated assuming kg and cm.",
+      "options": [
+        "kg",
+        "lb"
+      ]
+    },
+    {
+      "id": "sick_checkin",
+      "section": "Sick days",
+      "prompt": "How often do you want a general check-in reminder while sick?",
+      "kind": "modeCheckIn",
+      "modeName": "Sick mode"
+    },
+    {
+      "id": "sick_rules",
+      "section": "Sick days",
+      "prompt": "What are your sick-day rules? (When to call, what to watch for)",
+      "kind": "modeNotes",
+      "modeName": "Sick mode",
+      "help": "Printed on the sick-day PDF and shown in sick mode."
+    },
+    {
+      "id": "important",
+      "section": "For ER and new providers",
+      "prompt": "Allergies, diagnoses, diet details, anything an ER should know",
+      "kind": "importantInfo",
+      "help": "Printed at the top of reports. Optional."
+    }
+  ]
+}

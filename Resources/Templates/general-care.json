@@ -1,0 +1,150 @@
+{
+  "id": "general-care",
+  "name": "General care (simple)",
+  "summary": "A light starting point: temperature, weight, heart rate, symptoms and notes, plus a sick mode. Add your own metrics any time.",
+  "settings": {
+    "itemSingular": "Item",
+    "itemPlural": "Items",
+    "modesTitle": "Modes",
+    "homeMetricKeys": [
+      "temperature",
+      "weight"
+    ],
+    "taskCategories": [
+      "Appointment",
+      "Check",
+      "Call",
+      "Other"
+    ]
+  },
+  "metrics": [
+    {
+      "key": "temperature",
+      "name": "Temperature",
+      "kind": "number",
+      "unit": "°F",
+      "group": "Vitals",
+      "decimals": 1,
+      "icon": "thermometer.medium"
+    },
+    {
+      "key": "weight",
+      "name": "Weight",
+      "kind": "number",
+      "unit": "lb",
+      "group": "Growth",
+      "decimals": 1,
+      "icon": "scalemass"
+    },
+    {
+      "key": "heart_rate",
+      "name": "Heart rate",
+      "kind": "number",
+      "unit": "bpm",
+      "group": "Vitals",
+      "decimals": 0,
+      "icon": "heart"
+    },
+    {
+      "key": "symptoms",
+      "name": "Symptoms",
+      "kind": "text",
+      "group": "Notes",
+      "icon": "text.bubble"
+    },
+    {
+      "key": "mood",
+      "name": "How the day went",
+      "kind": "choice",
+      "group": "Notes",
+      "choices": [
+        "Great",
+        "Good",
+        "Okay",
+        "Hard",
+        "Very hard"
+      ],
+      "icon": "face.smiling"
+    },
+    {
+      "key": "height",
+      "name": "Height",
+      "kind": "number",
+      "unit": "in",
+      "group": "Growth",
+      "decimals": 1,
+      "icon": "ruler",
+      "chart": "points"
+    }
+  ],
+  "modes": [
+    {
+      "name": "Sick mode",
+      "color": "#F76B15",
+      "icon": "thermometer.medium",
+      "checkInIntervalMinutes": 180,
+      "rules": [
+        {
+          "metricKey": "temperature",
+          "intervalMinutes": 240,
+          "quickLog": true
+        },
+        {
+          "metricKey": "symptoms",
+          "quickLog": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "temp_unit",
+      "section": "Temperature",
+      "prompt": "Temperature unit",
+      "kind": "unit",
+      "metricKey": "temperature",
+      "options": [
+        "°F",
+        "°C"
+      ]
+    },
+    {
+      "id": "temp_alert",
+      "section": "Temperature",
+      "prompt": "Above what temperature should you call?",
+      "kind": "alertHigh",
+      "metricKey": "temperature"
+    },
+    {
+      "id": "weight_unit",
+      "section": "Growth",
+      "prompt": "Weight unit",
+      "kind": "unit",
+      "metricKey": "weight",
+      "options": [
+        "lb",
+        "kg"
+      ]
+    },
+    {
+      "id": "sick_checkin",
+      "section": "Sick days",
+      "prompt": "How often do you want a check-in reminder while sick?",
+      "kind": "modeCheckIn",
+      "modeName": "Sick mode"
+    },
+    {
+      "id": "sick_rules",
+      "section": "Sick days",
+      "prompt": "Sick-day plan from your care team",
+      "kind": "modeNotes",
+      "modeName": "Sick mode"
+    },
+    {
+      "id": "important",
+      "section": "For ER and new providers",
+      "prompt": "Allergies, diagnoses, anything an ER should know",
+      "kind": "importantInfo"
+    }
+  ]
+}

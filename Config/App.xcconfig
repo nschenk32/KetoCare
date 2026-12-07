@@ -1,0 +1,21 @@
+// App-wide settings. Change these here (or in Local.xcconfig, which git ignores),
+// or override them on the xcodebuild command line in CI.
+
+APP_DISPLAY_NAME = CareLog
+APP_BUNDLE_ID = com.example.carelog
+APP_TEAM_ID =
+
+// iCloud container. Must exist in your Apple Developer account (Identifiers > iCloud Containers).
+CLOUDKIT_CONTAINER = iCloud.$(APP_BUNDLE_ID)
+
+// App Group shared by the app and its widgets (Identifiers > App Groups).
+APP_GROUP = group.$(APP_BUNDLE_ID)
+
+// "Development" while the CloudKit schema is being created; switch to "Production"
+// after deploying the schema in the CloudKit Console. See docs/SETUP.md.
+CLOUDKIT_ENVIRONMENT = Development
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+#include? "Local.xcconfig"

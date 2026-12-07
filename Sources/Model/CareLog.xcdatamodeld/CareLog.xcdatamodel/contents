@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23605" systemVersion="24A335" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="Profile" representedClassName="Profile" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="name" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="photo" optional="YES" attributeType="Binary"/>
+        <attribute allowsCloudEncryption="YES" name="notes" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="importantInfo" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="birthDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="settingsData" optional="YES" attributeType="Binary"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="metrics" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MetricDefinition" inverseName="profile" inverseEntity="MetricDefinition"/>
+        <relationship name="entries" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="LogEntry" inverseName="profile" inverseEntity="LogEntry"/>
+        <relationship name="items" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Item" inverseName="profile" inverseEntity="Item"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CareTask" inverseName="profile" inverseEntity="CareTask"/>
+        <relationship name="modes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ModeDefinition" inverseName="profile" inverseEntity="ModeDefinition"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ModeSession" inverseName="profile" inverseEntity="ModeSession"/>
+    </entity>
+    <entity name="MetricDefinition" representedClassName="MetricDefinition" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="key" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="name" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="unit" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="group" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="kindRaw" optional="YES" attributeType="String"/>
+        <attribute name="decimals" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="targetLow" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="targetHigh" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="alertLow" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="alertHigh" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="dailyGoal" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="formula" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="choicesText" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="iconName" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="colorHex" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="chartStyleRaw" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="aggregationRaw" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="quickValuesText" optional="YES" attributeType="String"/>
+        <attribute name="reminderIntervalMinutes" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isArchived" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="healthKitType" optional="YES" attributeType="String"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="metrics" inverseEntity="Profile"/>
+        <relationship name="entries" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="LogEntry" inverseName="metric" inverseEntity="LogEntry"/>
+        <relationship name="modeRules" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ModeMetricRule" inverseName="metric" inverseEntity="ModeMetricRule"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CareTask" inverseName="metric" inverseEntity="CareTask"/>
+    </entity>
+    <entity name="LogEntry" representedClassName="LogEntry" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="value" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="text" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="note" optional="YES" attributeType="String"/>
+        <attribute name="panelID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="loggedBy" optional="YES" attributeType="String"/>
+        <attribute name="isDerived" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="sourceID" optional="YES" attributeType="String"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="entries" inverseEntity="Profile"/>
+        <relationship name="metric" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MetricDefinition" inverseName="entries" inverseEntity="MetricDefinition"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ModeSession" inverseName="entries" inverseEntity="ModeSession"/>
+    </entity>
+    <entity name="Item" representedClassName="Item" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="name" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="category" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="colorHex" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="form" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="unit" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="notes" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="prescriber" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="pharmacyName" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="pharmacyPhone" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="rxNumber" optional="YES" attributeType="String"/>
+        <attribute name="refillsRemaining" optional="YES" attributeType="Integer 32" usesScalarValueType="NO"/>
+        <attribute name="leadTimeDays" optional="YES" attributeType="Integer 16" defaultValueString="4" usesScalarValueType="YES"/>
+        <attribute name="isAsNeeded" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isArchived" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="expiresAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="trackDoses" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="items" inverseEntity="Profile"/>
+        <relationship name="regimens" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Regimen" inverseName="item" inverseEntity="Regimen"/>
+        <relationship name="fills" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Fill" inverseName="item" inverseEntity="Fill"/>
+            <relationship name="doseLogs" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="DoseLog" inverseName="item" inverseEntity="DoseLog"/>
+    </entity>
+    <entity name="Regimen" representedClassName="Regimen" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="startDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="endDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="doseAmount" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="doseUnit" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="timesText" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="dosesPerDay" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="instructions" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="reason" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="changedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="item" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Item" inverseName="regimens" inverseEntity="Item"/>
+    </entity>
+    <entity name="Fill" representedClassName="Fill" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="quantity" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="unit" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="daysSupply" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="note" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="loggedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="item" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Item" inverseName="fills" inverseEntity="Item"/>
+    </entity>
+    <entity name="CareTask" representedClassName="CareTask" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="title" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="category" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="dueDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="recurrenceRaw" optional="YES" attributeType="String"/>
+        <attribute name="isAllDay" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="notes" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="location" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="completedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="lastDoneOccurrence" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="remindMinutesBefore" optional="YES" attributeType="Integer 32" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="tasks" inverseEntity="Profile"/>
+        <relationship name="metric" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MetricDefinition" inverseName="tasks" inverseEntity="MetricDefinition"/>
+    </entity>
+    <entity name="ModeDefinition" representedClassName="ModeDefinition" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="name" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="colorHex" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="iconName" optional="YES" attributeType="String"/>
+        <attribute name="checkInIntervalMinutes" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="checkInMessage" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="notes" optional="YES" attributeType="String"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="modes" inverseEntity="Profile"/>
+        <relationship name="rules" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ModeMetricRule" inverseName="mode" inverseEntity="ModeMetricRule"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ModeSession" inverseName="mode" inverseEntity="ModeSession"/>
+    </entity>
+    <entity name="ModeMetricRule" representedClassName="ModeMetricRule" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="intervalMinutes" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="showInQuickLog" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="mode" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ModeDefinition" inverseName="rules" inverseEntity="ModeDefinition"/>
+        <relationship name="metric" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MetricDefinition" inverseName="modeRules" inverseEntity="MetricDefinition"/>
+    </entity>
+    <entity name="ModeSession" representedClassName="ModeSession" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="startedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="endedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="notes" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="profile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Profile" inverseName="sessions" inverseEntity="Profile"/>
+        <relationship name="mode" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ModeDefinition" inverseName="sessions" inverseEntity="ModeDefinition"/>
+        <relationship name="entries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="LogEntry" inverseName="session" inverseEntity="LogEntry"/>
+    </entity>
+    <entity name="DoseLog" representedClassName="DoseLog" syncable="YES">
+        <attribute name="uuid" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="scheduledAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="givenAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="amount" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="unit" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="givenBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="note" optional="YES" attributeType="String"/>
+        <attribute name="skipped" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute allowsCloudEncryption="YES" name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute allowsCloudEncryption="YES" name="editedBy" optional="YES" attributeType="String"/>
+        <attribute allowsCloudEncryption="YES" name="editedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="item" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Item" inverseName="doseLogs" inverseEntity="Item"/>
+    </entity>
+</model>

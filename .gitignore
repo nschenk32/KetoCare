@@ -1,0 +1,9 @@
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+Config/Local.xcconfig
+.DS_Store
+*.p8
