@@ -10,6 +10,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build-and-test:
     runs-on: macos-15-intel
@@ -51,3 +54,27 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             CODE_SIGNING_ALLOWED=NO \
             -quiet 2>&1 | tee build.log
+
+      # Saves the compiler errors to a small file on the ci-logs branch so they are easy to read
+      # without opening the full Actions log.
+      - name: Publish build errors
+        if: always()
+        run: |
+          touch build.log
+          mkdir -p /tmp/out
+          {
+            echo "run: $GITHUB_RUN_ID  sha: $GITHUB_SHA"
+            echo
+            grep -E "error:|\*\* (BUILD|TEST) |Test Case .* failed" build.log | sort -u | head -200 || true
+            echo
+            echo "--- last 60 lines ---"
+            tail -60 build.log
+          } > /tmp/out/build-errors.txt
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-logs-tmp
+          git rm -rf . -q || true
+          cp /tmp/out/build-errors.txt .
+          git add build-errors.txt
+          git commit -qm "build log $GITHUB_RUN_ID"
+          git push -f origin HEAD:ci-logs
