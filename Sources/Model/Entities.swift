@@ -280,3 +280,16 @@ extension DoseLog {
         NSFetchRequest<DoseLog>(entityName: "DoseLog")
     }
 }
+
+// SwiftUI needs these for .sheet(item:) and ForEach over managed objects.
+extension Profile: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension MetricDefinition: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension LogEntry: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension Item: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension Regimen: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension Fill: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension CareTask: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension ModeDefinition: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension ModeMetricRule: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension ModeSession: Identifiable { public var id: NSManagedObjectID { objectID } }
+extension DoseLog: Identifiable { public var id: NSManagedObjectID { objectID } }
