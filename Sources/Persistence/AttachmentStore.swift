@@ -47,6 +47,7 @@ enum AttachmentStore {
         return Attachment(url: url)
     }
 
+    @discardableResult
     static func addFile(at source: URL, owner: UUID) throws -> Attachment {
         let ok = source.startAccessingSecurityScopedResource()
         defer { if ok { source.stopAccessingSecurityScopedResource() } }

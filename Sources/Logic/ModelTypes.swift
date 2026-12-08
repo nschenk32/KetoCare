@@ -162,3 +162,9 @@ enum SharedDefaults {
         static let appLockEnabled = "appLock.enabled"
     }
 }
+
+enum RuntimeEnvironment {
+    /// True when the app is only launched to host unit tests: no iCloud, notifications or calendar.
+    static let isRunningTests: Bool = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || NSClassFromString("XCTestCase") != nil
+}

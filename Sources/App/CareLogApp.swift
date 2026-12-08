@@ -7,23 +7,29 @@ import WidgetKit
 
 @main
 struct CareLogApp: App {
+    /// Must stay the first property: it runs before any other startup work so crashes are recorded.
+    private let crashLogger: Void = CrashLogger.install()
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var session = AppSession()
     @StateObject private var lock = AppLock.shared
     @Environment(\.scenePhase) private var scenePhase
     private let persistence = PersistenceController.shared
 
+    init() {
+        AppLog.info("launch (tests: \(RuntimeEnvironment.isRunningTests))")
+    }
+
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(\.managedObjectContext, persistence.viewContext)
-                .environmentObject(session)
-                .environmentObject(CalendarSync.shared)
-                .environmentObject(lock)
-                .overlay { LockOverlay(lock: lock).animation(.default, value: lock.isLocked) }
-                .preferredColorScheme(session.appearance.colorScheme)
+            if RuntimeEnvironment.isRunningTests {
+                Text("Running tests")   // test host: skip the real app's startup work
+            } else {
+                appRoot
+            }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
+            guard !RuntimeEnvironment.isRunningTests else { return }
+            AppLog.info("scene phase: \(String(describing: phase))")
             switch phase {
             case .active:
                 lock.isObscured = false
@@ -39,11 +45,22 @@ struct CareLogApp: App {
             }
         }
     }
+
+    private var appRoot: some View {
+            RootView()
+                .environment(\.managedObjectContext, persistence.viewContext)
+                .environmentObject(session)
+                .environmentObject(CalendarSync.shared)
+                .environmentObject(lock)
+                .overlay { LockOverlay(lock: lock).animation(.default, value: lock.isLocked) }
+                .preferredColorScheme(session.appearance.colorScheme)
+    }
 }
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        if RuntimeEnvironment.isRunningTests { return true }
         UNUserNotificationCenter.current().delegate = NotificationHandler.shared
         Task { @MainActor in ReminderScheduler.registerCategories() }
         application.registerForRemoteNotifications() // CloudKit change pushes

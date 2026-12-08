@@ -51,7 +51,7 @@ enum HealthImport {
     }
 
     /// Unit to read in, and a factor to apply (Health stores oxygen saturation as 0–1).
-    private static func unit(_ link: Link) -> (HKUnit, Double) {
+    private static func readUnit(_ link: Link) -> (HKUnit, Double) {
         switch (link.typeID, link.unitLabel) {
         case ("bloodGlucose", "mmol/L"):
             return (HKUnit.moleUnit(with: .milli, molarMass: HKUnitMolarMassBloodGlucose).unitDivided(by: .liter()), 1)
@@ -99,7 +99,7 @@ enum HealthImport {
                 sortDescriptors: [SortDescriptor(\.startDate)], limit: 500)
             guard let samples = try? await descriptor.result(for: store) else { continue }
             let existing = Set(m.sortedEntries.compactMap(\.sourceID))
-            let (hkUnit, factor) = Self.unit(hkLink)
+            let (hkUnit, factor) = Self.readUnit(hkLink)
             for s in samples where !existing.contains(s.uuid.uuidString) {
                 let value = s.quantity.doubleValue(for: hkUnit) * factor
                 if let e = DataService.log(m, value: value, at: s.startDate, in: ctx) {

@@ -118,7 +118,7 @@ struct CalendarPageView: View {
         .sheet(isPresented: $creating) {
             TaskEditor(profile: profile, task: nil, presetDate: cal.date(bySettingHour: 9, minute: 0, second: 0, of: selected))
         }
-        .sheet(item: $editing) { t in TaskEditor(profile: profile, task: t) }
+        .sheet(object: $editing) { t in TaskEditor(profile: profile, task: t) }
     }
 
     private var weekdaySymbols: [String] {
@@ -193,6 +193,6 @@ struct ActivityView: View {
         }
         .navigationTitle(title)
         .overlay { if entries.isEmpty { ContentUnavailableView("Nothing logged yet", systemImage: "clock") } }
-        .sheet(item: $editing) { e in if let m = e.metric { LogEntrySheet(metric: m, existing: e) } }
+        .sheet(object: $editing) { e in if let m = e.metric { LogEntrySheet(metric: m, existing: e) } }
     }
 }

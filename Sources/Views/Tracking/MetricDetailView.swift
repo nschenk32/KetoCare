@@ -82,7 +82,7 @@ struct MetricDetailView: View {
         }
         .sheet(isPresented: $logging) { LogEntrySheet(metric: metric) }
         .sheet(isPresented: $editing) { if let p = metric.profile { MetricEditor(profile: p, metric: metric) } }
-        .sheet(item: $editingEntry) { e in LogEntrySheet(metric: metric, existing: e) }
+        .sheet(object: $editingEntry) { e in LogEntrySheet(metric: metric, existing: e) }
     }
 
     @ViewBuilder private var stats: some View {

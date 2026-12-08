@@ -68,7 +68,7 @@ struct TasksView: View {
             }
         }
         .sheet(isPresented: $creating) { TaskEditor(profile: profile, task: nil, presetCategory: category) }
-        .sheet(item: $editing) { t in TaskEditor(profile: profile, task: t) }
+        .sheet(object: $editing) { t in TaskEditor(profile: profile, task: t) }
     }
 }
 

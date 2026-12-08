@@ -81,9 +81,9 @@ struct TrackingView: View {
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
-        .sheet(item: $editing) { m in MetricEditor(profile: profile, metric: m) }
+        .sheet(object: $editing) { m in MetricEditor(profile: profile, metric: m) }
         .sheet(isPresented: $creating) { MetricEditor(profile: profile, metric: nil, presetGroup: group) }
-        .sheet(item: $logging) { m in LogEntrySheet(metric: m) }
+        .sheet(object: $logging) { m in LogEntrySheet(metric: m) }
         .sheet(item: Binding(get: { panelGroup.map(GroupID.init) }, set: { panelGroup = $0?.name })) { g in
             PanelLogSheet(metrics: metrics.filter { $0.groupName == g.name && !$0.isArchived && !$0.isFormula && $0.kind.isNumeric },
                           title: g.name)

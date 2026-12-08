@@ -64,18 +64,18 @@ enum PDFRenderer {
         let report: Report
         var y: CGFloat = 0
         var page = 0
-        var contentWidth: CGFloat { pageRect.width - margin * 2 }
-        var maxY: CGFloat { pageRect.height - margin - 18 }
+        var contentWidth: CGFloat { PDFRenderer.pageRect.width - PDFRenderer.margin * 2 }
+        var maxY: CGFloat { PDFRenderer.pageRect.height - PDFRenderer.margin - 18 }
 
         init(ctx: UIGraphicsPDFRendererContext, report: Report) { self.ctx = ctx; self.report = report }
 
         mutating func beginPage() {
             ctx.beginPage()
             page += 1
-            y = margin
+            y = PDFRenderer.margin
             let footer = "\(report.footer) · \(Date().formatted(date: .abbreviated, time: .shortened)) · Page \(page)"
             let attrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 8), .foregroundColor: UIColor.gray]
-            (footer as NSString).draw(at: CGPoint(x: margin, y: pageRect.height - margin + 4), withAttributes: attrs)
+            (footer as NSString).draw(at: CGPoint(x: PDFRenderer.margin, y: PDFRenderer.pageRect.height - PDFRenderer.margin + 4), withAttributes: attrs)
         }
 
         mutating func ensure(_ height: CGFloat) { if y + height > maxY { beginPage() } }
@@ -84,7 +84,7 @@ enum PDFRenderer {
         mutating func rule() {
             ensure(6)
             let path = UIBezierPath()
-            path.move(to: CGPoint(x: margin, y: y + 2)); path.addLine(to: CGPoint(x: margin + contentWidth, y: y + 2))
+            path.move(to: CGPoint(x: PDFRenderer.margin, y: y + 2)); path.addLine(to: CGPoint(x: PDFRenderer.margin + contentWidth, y: y + 2))
             UIColor.lightGray.setStroke(); path.lineWidth = 0.5; path.stroke()
             y += 8
         }
@@ -103,7 +103,7 @@ enum PDFRenderer {
             let a = attributed(s, font: font, color: color)
             let h = height(of: a, width: contentWidth)
             ensure(h)
-            a.draw(with: CGRect(x: margin, y: y, width: contentWidth, height: h), options: [.usesLineFragmentOrigin], context: nil)
+            a.draw(with: CGRect(x: PDFRenderer.margin, y: y, width: contentWidth, height: h), options: [.usesLineFragmentOrigin], context: nil)
             y += h + 4
         }
 
@@ -115,7 +115,7 @@ enum PDFRenderer {
                 let a = attributed(s, font: .systemFont(ofSize: 11, weight: .medium))
                 let h = height(of: a, width: contentWidth - 20) + 16
                 ensure(h)
-                let box = CGRect(x: margin, y: y, width: contentWidth, height: h)
+                let box = CGRect(x: PDFRenderer.margin, y: y, width: contentWidth, height: h)
                 let path = UIBezierPath(roundedRect: box, cornerRadius: 6)
                 UIColor(white: 0.95, alpha: 1).setFill(); path.fill()
                 UIColor.darkGray.setStroke(); path.lineWidth = 1; path.stroke()
@@ -128,8 +128,8 @@ enum PDFRenderer {
                     let keyW: CGFloat = 150
                     let h = max(height(of: key, width: keyW), height(of: val, width: contentWidth - keyW - 8))
                     ensure(h)
-                    key.draw(with: CGRect(x: margin, y: y, width: keyW, height: h), options: [.usesLineFragmentOrigin], context: nil)
-                    val.draw(with: CGRect(x: margin + keyW + 8, y: y, width: contentWidth - keyW - 8, height: h),
+                    key.draw(with: CGRect(x: PDFRenderer.margin, y: y, width: keyW, height: h), options: [.usesLineFragmentOrigin], context: nil)
+                    val.draw(with: CGRect(x: PDFRenderer.margin + keyW + 8, y: y, width: contentWidth - keyW - 8, height: h),
                              options: [.usesLineFragmentOrigin], context: nil)
                     y += h + 3
                 }
@@ -140,7 +140,7 @@ enum PDFRenderer {
                 let w = min(contentWidth, img.size.width)
                 let h = img.size.height * (w / max(1, img.size.width))
                 ensure(h)
-                img.draw(in: CGRect(x: margin, y: y, width: w, height: h))
+                img.draw(in: CGRect(x: PDFRenderer.margin, y: y, width: w, height: h))
                 y += h + 8
             }
         }
@@ -161,8 +161,8 @@ enum PDFRenderer {
                 }
                 h += pad * 2
                 ensure(h)
-                if shaded { UIColor(white: 0.965, alpha: 1).setFill(); UIRectFill(CGRect(x: margin, y: y, width: contentWidth, height: h)) }
-                var x = margin
+                if shaded { UIColor(white: 0.965, alpha: 1).setFill(); UIRectFill(CGRect(x: PDFRenderer.margin, y: y, width: contentWidth, height: h)) }
+                var x = PDFRenderer.margin
                 for (i, a) in attrs.enumerated() where i < widths.count {
                     var textX = x + pad
                     if let ui = HexColor.uiColor(cells[i].colorHex) {
@@ -176,7 +176,7 @@ enum PDFRenderer {
                 }
                 y += h
                 if header {
-                    let p = UIBezierPath(); p.move(to: CGPoint(x: margin, y: y)); p.addLine(to: CGPoint(x: margin + contentWidth, y: y))
+                    let p = UIBezierPath(); p.move(to: CGPoint(x: PDFRenderer.margin, y: y)); p.addLine(to: CGPoint(x: PDFRenderer.margin + contentWidth, y: y))
                     UIColor.gray.setStroke(); p.lineWidth = 0.75; p.stroke()
                 }
             }
@@ -232,14 +232,14 @@ enum ReportBuilder {
         let changes = items.flatMap { item in item.allRegimens.filter { ($0.startDate ?? .distantPast) >= cutoff }.map { (item, $0) } }
             .sorted { ($0.1.startDate ?? .distantPast) > ($1.1.startDate ?? .distantPast) }
         if !changes.isEmpty {
-            let rows = changes.map { item, r in [
+            let changeRows = changes.map { item, r in [
                 Report.Cell(text: r.startDate?.formatted(date: .abbreviated, time: .omitted) ?? "–"),
                 Report.Cell(text: item.displayName, colorHex: item.colorHex),
                 Report.Cell(text: r.doseText),
                 Report.Cell(text: r.reason ?? ""),
             ] }
             sections.append(.init(title: "Changes in the last 90 days",
-                                  blocks: [.table(headers: ["Date", "Name", "New dose", "Reason"], rows: rows, weights: [1.1, 2, 2.4, 2.5])]))
+                                  blocks: [.table(headers: ["Date", "Name", "New dose", "Reason"], rows: changeRows, weights: [1.1, 2, 2.4, 2.5])]))
         }
 
         let pharmacies = Set(items.compactMap { i -> String? in

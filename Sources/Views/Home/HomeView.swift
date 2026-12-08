@@ -61,9 +61,9 @@ struct HomeView: View {
                 .accessibilityLabel("Add")
             }
         }
-        .sheet(item: $logging) { m in LogEntrySheet(metric: m) }
+        .sheet(object: $logging) { m in LogEntrySheet(metric: m) }
         .sheet(isPresented: $newTask) { TaskEditor(profile: profile, task: nil) }
-        .sheet(item: $editingTask) { t in TaskEditor(profile: profile, task: t) }
+        .sheet(object: $editingTask) { t in TaskEditor(profile: profile, task: t) }
         .refreshable { BackgroundRefresher.shared.refreshNow() }
     }
 

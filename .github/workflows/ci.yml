@@ -48,56 +48,89 @@ jobs:
       - name: Build and test
         run: |
           set -o pipefail
+          rm -rf TestResults.xcresult
           xcodebuild test \
             -project CareLog.xcodeproj \
             -scheme CareLog \
             -destination "id=${{ steps.sim.outputs.id }}" \
+            -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             -quiet 2>&1 | tee build.log
 
-      # Saves the compiler errors to a small file on the ci-logs branch so they are easy to read
-      # without opening the full Actions log.
-      - name: Publish build errors
+      - name: Show crash report (if the app crashed)
+        if: failure()
+        run: |
+          ls -t ~/Library/Logs/DiagnosticReports/ 2>/dev/null | head -20
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*CareLog* 2>/dev/null | head -2); do
+            echo "===== $f"
+            head -c 30000 "$f"
+          done
+
+      # Saves compiler errors, test results, crash reports and the app's own log to a small file on the
+      # ci-logs branch so they are easy to read without opening the full Actions log.
+      - name: Publish diagnostics
         if: always()
         run: |
           touch build.log
+          OUT=/tmp/out/build-errors.txt
           mkdir -p /tmp/out
+          SIM="${{ steps.sim.outputs.id }}"
           {
             echo "run: $GITHUB_RUN_ID  sha: $GITHUB_SHA"
             echo
+            echo "--- compiler errors / test failures ---"
             grep -E "error:|\*\* (BUILD|TEST) |Test Case .* failed" build.log | sort -u | head -200 || true
             echo
-            echo "--- last 60 lines ---"
+            echo "--- test result summary ---"
+            xcrun xcresulttool get test-results summary --path TestResults.xcresult 2>&1 | head -c 8000 || true
+            echo
+            echo "--- last 60 lines of build log ---"
             tail -60 build.log
-          } > /tmp/out/build-errors.txt
-          python3 - <<'PY' >> /tmp/out/build-errors.txt
+          } > $OUT
+          {
+            echo
+            echo "--- app log files (inside the simulator) ---"
+            for f in $(find ~/Library/Developer/CoreSimulator/Devices -name 'carelog*.log*' 2>/dev/null); do
+              echo "== $f"; tail -c 6000 "$f"; echo
+            done
+            echo
+            echo "--- crash reports ---"
+            ls -t ~/Library/Logs/DiagnosticReports/ 2>/dev/null | head -20
+            find ~/Library/Logs/DiagnosticReports ~/Library/Developer/CoreSimulator/Devices -name '*.ips' -o -name '*.crash' 2>/dev/null | head -20
+            echo
+            echo "--- simulator system log (CareLog) ---"
+            xcrun simctl spawn "$SIM" log show --last 30m --style compact --predicate 'subsystem == "app.carelog" OR process == "CareLog"' 2>/dev/null | tail -150
+          } >> $OUT 2>&1 || true
+          python3 - <<'PY' >> $OUT
           import glob, json, os
           print()
-          print("--- crash reports ---")
-          for f in glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/*")):
-              if "CareLog" not in f:
-                  continue
-              print("==", os.path.basename(f))
-              txt = open(f, errors="replace").read()
-              try:
-                  body = json.loads(txt.split("\n", 1)[1])
-                  print("exception:", body.get("exception"))
-                  print("termination:", body.get("termination"))
-                  print("asi:", body.get("asi"))
-                  imgs = body.get("usedImages", [])
-                  for t in body.get("threads", []):
-                      if t.get("triggered"):
-                          for fr in t["frames"][:25]:
-                              img = imgs[fr["imageIndex"]].get("name") if "imageIndex" in fr else ""
-                              print("  ", img, fr.get("symbol"), fr.get("sourceFile"), fr.get("sourceLine"))
-              except Exception:
-                  print(txt[:4000])
+          print("--- parsed crash reports ---")
+          pats = ["~/Library/Logs/DiagnosticReports/*", "~/Library/Developer/CoreSimulator/Devices/*/data/Library/Logs/CrashReporter/*"]
+          for pat in pats:
+              for f in glob.glob(os.path.expanduser(pat)):
+                  if not f.endswith((".ips", ".crash")):
+                      continue
+                  print("==", f)
+                  txt = open(f, errors="replace").read()
+                  try:
+                      body = json.loads(txt.split("\n", 1)[1])
+                      print("exception:", body.get("exception"))
+                      print("termination:", body.get("termination"))
+                      print("asi:", body.get("asi"))
+                      imgs = body.get("usedImages", [])
+                      for t in body.get("threads", []):
+                          if t.get("triggered"):
+                              for fr in t["frames"][:25]:
+                                  img = imgs[fr["imageIndex"]].get("name") if "imageIndex" in fr else ""
+                                  print("  ", img, fr.get("symbol"), fr.get("sourceFile"), fr.get("sourceLine"))
+                  except Exception:
+                      print(txt[:4000])
           PY
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"
           git checkout --orphan ci-logs-tmp
           git rm -rf . -q || true
-          cp /tmp/out/build-errors.txt .
+          head -c 200000 $OUT > build-errors.txt
           git add build-errors.txt
-          git commit -qm "build log $GITHUB_RUN_ID"
+          git commit -qm "diagnostics $GITHUB_RUN_ID"
           git push -f origin HEAD:ci-logs

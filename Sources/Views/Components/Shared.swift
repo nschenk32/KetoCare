@@ -140,3 +140,15 @@ struct EditedByLabel: View {
         }
     }
 }
+
+extension View {
+    /// Presents a sheet for a database object. (SwiftUI's `sheet(item:)` needs `Identifiable`, which
+    /// Core Data objects don't reliably provide in every SDK, so this keys the sheet on non-nil instead.)
+    func sheet<T: NSManagedObject, Content: View>(object: Binding<T?>,
+                                                  @ViewBuilder content: @escaping (T) -> Content) -> some View {
+        sheet(isPresented: Binding(get: { object.wrappedValue != nil },
+                                   set: { if !$0 { object.wrappedValue = nil } })) {
+            if let value = object.wrappedValue { content(value) }
+        }
+    }
+}

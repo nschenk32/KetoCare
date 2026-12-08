@@ -78,9 +78,9 @@ struct ModesView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { Button { creating = true } label: { Image(systemName: "plus") } }
         }
-        .sheet(item: $editingMode) { m in ModeEditor(profile: profile, mode: m) }
+        .sheet(object: $editingMode) { m in ModeEditor(profile: profile, mode: m) }
         .sheet(isPresented: $creating) { ModeEditor(profile: profile, mode: nil) }
-        .sheet(item: $logging) { m in LogEntrySheet(metric: m) }
+        .sheet(object: $logging) { m in LogEntrySheet(metric: m) }
         .safeAreaInset(edge: .bottom) {
             if let e = undoEntry {
                 HStack {

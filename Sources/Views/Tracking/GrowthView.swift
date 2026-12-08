@@ -82,7 +82,7 @@ struct GrowthView: View {
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
-        .sheet(item: $logging) { m in LogEntrySheet(metric: m) }
+        .sheet(object: $logging) { m in LogEntrySheet(metric: m) }
         .sheet(isPresented: $panel) { PanelLogSheet(metrics: numeric.filter { !$0.isFormula }, title: title) }
     }
 

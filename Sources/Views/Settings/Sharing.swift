@@ -31,7 +31,7 @@ enum CloudSharingPresenter {
         func itemThumbnailData(for csc: UICloudSharingController) -> Data? { thumbnail }
 
         func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: Error) {
-            print("CareLog: share save failed: \(error)")
+            AppLog.error("share save failed", error)
         }
 
         func cloudSharingControllerDidSaveShare(_ csc: UICloudSharingController) {

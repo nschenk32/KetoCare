@@ -35,17 +35,23 @@ final class PersistenceController {
         return NSPersistentContainer.defaultDirectoryURL()
     }
 
+    /// Loaded once and shared, so several stacks in one process (tests, previews) don't each load
+    /// their own copy of the model, which confuses Core Data about which entity a class belongs to.
+    /// Loaded explicitly so the widget extension (a different bundle) finds it too.
+    static let model: NSManagedObjectModel? = {
+        guard let url = Bundle(for: Profile.self).url(forResource: "CareLog", withExtension: "momd") else { return nil }
+        return NSManagedObjectModel(contentsOf: url)
+    }()
+
     init(inMemory: Bool = false) {
-        // Load the model explicitly so the widget extension (a different bundle) finds it too.
-        let modelURL = Bundle(for: Profile.self).url(forResource: "CareLog", withExtension: "momd")
-        if let modelURL, let model = NSManagedObjectModel(contentsOf: modelURL) {
+        if let model = Self.model {
             container = NSPersistentCloudKitContainer(name: "CareLog", managedObjectModel: model)
         } else {
             container = NSPersistentCloudKitContainer(name: "CareLog")
         }
         let id = Bundle.main.object(forInfoDictionaryKey: "CloudKitContainerIdentifier") as? String
         // Disable CloudKit for previews/tests/widgets, or when the build setting wasn't substituted.
-        let cloudEnabled = !inMemory && !Self.isExtension && (id.map { $0.hasPrefix("iCloud.") && !$0.contains("$(") } ?? false)
+        let cloudEnabled = !inMemory && !Self.isExtension && !RuntimeEnvironment.isRunningTests && (id.map { $0.hasPrefix("iCloud.") && !$0.contains("$(") } ?? false)
         cloudKitContainerID = cloudEnabled ? id : nil
 
         let base = inMemory ? URL(fileURLWithPath: "/dev/null") : Self.storeDirectory
@@ -78,20 +84,31 @@ final class PersistenceController {
         // In memory, a single store is enough.
         container.persistentStoreDescriptions = inMemory ? [privateDesc] : [privateDesc, sharedDesc]
 
+        AppLog.info("persistence init: cloudKit=\(cloudEnabled) inMemory=\(inMemory) extension=\(Self.isExtension)")
         let privateURL = privateDesc.url
         let sharedURL = sharedDesc.url
         container.loadPersistentStores { [weak self] desc, error in
             guard let self else { return }
             if let error {
                 self.loadError = error
-                print("CareLog: store failed to load: \(error)")
+                AppLog.error("store failed to load", error)
                 return
             }
+            AppLog.info("store loaded: \(desc.url?.lastPathComponent ?? "?")")
             guard let store = self.container.persistentStoreCoordinator.persistentStore(for: desc.url!) else { return }
             if desc.url == privateURL, self.privateStore == nil {
                 self.privateStore = store
             } else if desc.url == sharedURL {
                 self.sharedStore = store
+            }
+        }
+
+        if cloudEnabled {
+            NotificationCenter.default.addObserver(forName: NSPersistentCloudKitContainer.eventChangedNotification,
+                                                   object: container, queue: .main) { note in
+                guard let event = note.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
+                        as? NSPersistentCloudKitContainer.Event, let error = event.error else { return }
+                AppLog.error("CloudKit \(event.type.rawValue) failed", error)
             }
         }
 
@@ -111,7 +128,7 @@ final class PersistenceController {
             try ctx.save()
             NotificationCenter.default.post(name: .careLogDataChanged, object: nil)
         } catch {
-            print("CareLog: save failed: \(error)")
+            AppLog.error("save failed", error)
             ctx.rollback()
         }
     }
@@ -174,14 +191,14 @@ final class PersistenceController {
     func persistUpdatedShare(_ share: CKShare) {
         guard let store = privateStore else { return }
         container.persistUpdatedShare(share, in: store) { _, error in
-            if let error { print("CareLog: persist share failed: \(error)") }
+            if let error { AppLog.error("persist share failed", error) }
         }
     }
 
     func acceptShare(_ metadata: CKShare.Metadata) {
         guard let store = sharedStore else { return }
         container.acceptShareInvitations(from: [metadata], into: store) { _, error in
-            if let error { print("CareLog: accept share failed: \(error)") }
+            if let error { AppLog.error("accept share failed", error) }
             DispatchQueue.main.async {
                 NotificationCenter.default.post(name: .careLogDataChanged, object: nil)
             }
@@ -192,7 +209,7 @@ final class PersistenceController {
     func purgeSharedZone(of share: CKShare) {
         guard let store = sharedStore else { return }
         container.purgeObjectsAndRecordsInZone(with: share.recordID.zoneID, in: store) { _, error in
-            if let error { print("CareLog: purge failed: \(error)") }
+            if let error { AppLog.error("purge failed", error) }
         }
     }
 
