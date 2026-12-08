@@ -70,6 +70,29 @@ jobs:
             echo "--- last 60 lines ---"
             tail -60 build.log
           } > /tmp/out/build-errors.txt
+          python3 - <<'PY' >> /tmp/out/build-errors.txt
+          import glob, json, os
+          print()
+          print("--- crash reports ---")
+          for f in glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/*")):
+              if "CareLog" not in f:
+                  continue
+              print("==", os.path.basename(f))
+              txt = open(f, errors="replace").read()
+              try:
+                  body = json.loads(txt.split("\n", 1)[1])
+                  print("exception:", body.get("exception"))
+                  print("termination:", body.get("termination"))
+                  print("asi:", body.get("asi"))
+                  imgs = body.get("usedImages", [])
+                  for t in body.get("threads", []):
+                      if t.get("triggered"):
+                          for fr in t["frames"][:25]:
+                              img = imgs[fr["imageIndex"]].get("name") if "imageIndex" in fr else ""
+                              print("  ", img, fr.get("symbol"), fr.get("sourceFile"), fr.get("sourceLine"))
+              except Exception:
+                  print(txt[:4000])
+          PY
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"
           git checkout --orphan ci-logs-tmp
