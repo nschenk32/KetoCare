@@ -38,11 +38,11 @@ enum ReminderScheduler {
         let logOne = UNNotificationAction(identifier: Action.logOne, title: "Log one", options: [])
         let given = UNNotificationAction(identifier: Action.doseGiven, title: "Given", options: [])
         UNUserNotificationCenter.current().setNotificationCategories([
-            UNNotificationCategory(identifier: Category.task, actions: [done], intentIdentifiers: []),
-            UNNotificationCategory(identifier: Category.logNumber, actions: [logValue], intentIdentifiers: []),
-            UNNotificationCategory(identifier: Category.logCount, actions: [logOne], intentIdentifiers: []),
-            UNNotificationCategory(identifier: Category.general, actions: [], intentIdentifiers: []),
-            UNNotificationCategory(identifier: Category.dose, actions: [given], intentIdentifiers: []),
+            UNNotificationCategory(identifier: Category.task, actions: [done], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: Category.logNumber, actions: [logValue], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: Category.logCount, actions: [logOne], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: Category.general, actions: [], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: Category.dose, actions: [given], intentIdentifiers: [], options: []),
         ])
     }
 

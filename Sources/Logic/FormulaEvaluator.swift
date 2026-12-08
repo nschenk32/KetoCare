@@ -69,8 +69,7 @@ struct FormulaEvaluator {
     static func evaluate(_ formula: String, values: [String: Double]) -> Double? {
         guard let tokens = try? tokenize(formula), !tokens.isEmpty else { return nil }
         var parser = Parser(tokens: tokens, values: values, strictVariables: true)
-        guard let result = try? parser.parseExpression(), parser.index == tokens.count else { return nil }
-        guard let r = result, r.isFinite else { return nil }
+        guard let r = try? parser.parseExpression(), parser.index == tokens.count, r.isFinite else { return nil }
         return r
     }
 

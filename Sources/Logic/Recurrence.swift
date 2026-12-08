@@ -27,7 +27,7 @@ struct Recurrence: Equatable, Codable {
 
     init(raw: String?) {
         let parts = (raw ?? "").split(separator: ":")
-        let unit = parts.first.flatMap { Unit(rawValue: String($0)) } ?? .none
+        let unit = parts.first.flatMap { Unit(rawValue: String($0)) } ?? Unit.none
         let interval = parts.count > 1 ? Int(parts[1]) ?? 1 : 1
         self.init(unit: unit, interval: interval)
     }

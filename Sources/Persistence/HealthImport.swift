@@ -91,7 +91,7 @@ enum HealthImport {
         let ctx = PersistenceController.shared.viewContext
         var added = 0
         for m in metrics {
-            guard let link = link(for: m.healthKitType), let type = quantityType(link.typeID) else { continue }
+            guard let hkLink = Self.link(for: m.healthKitType), let type = quantityType(hkLink.typeID) else { continue }
             let since = (UserDefaults.standard.object(forKey: sinceKey(m)) as? Date)
                 ?? Calendar.current.date(byAdding: .day, value: -30, to: Date())!
             let descriptor = HKSampleQueryDescriptor(
@@ -99,9 +99,9 @@ enum HealthImport {
                 sortDescriptors: [SortDescriptor(\.startDate)], limit: 500)
             guard let samples = try? await descriptor.result(for: store) else { continue }
             let existing = Set(m.sortedEntries.compactMap(\.sourceID))
-            let (unit, factor) = unit(link)
+            let (hkUnit, factor) = Self.unit(hkLink)
             for s in samples where !existing.contains(s.uuid.uuidString) {
-                let value = s.quantity.doubleValue(for: unit) * factor
+                let value = s.quantity.doubleValue(for: hkUnit) * factor
                 if let e = DataService.log(m, value: value, at: s.startDate, in: ctx) {
                     e.sourceID = s.uuid.uuidString
                     e.loggedBy = "Apple Health"
