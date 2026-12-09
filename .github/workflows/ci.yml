@@ -90,7 +90,7 @@ jobs:
           {
             echo
             echo "--- app log files (inside the simulator) ---"
-            for f in $(find ~/Library/Developer/CoreSimulator/Devices -name 'carelog*.log*' 2>/dev/null); do
+            find ~/Library/Developer/CoreSimulator/Devices -name 'carelog*.log*' 2>/dev/null | while IFS= read -r f; do
               echo "== $f"; tail -c 6000 "$f"; echo
             done
             echo

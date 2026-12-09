@@ -115,7 +115,9 @@ final class PersistenceController {
         container.viewContext.automaticallyMergesChangesFromParent = true
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         container.viewContext.transactionAuthor = Self.isExtension ? HistoryMerger.widgetAuthor : "app"
-        try? container.viewContext.setQueryGenerationFrom(.current)
+        // Query generations need a real (WAL) store; an in-memory store raises an exception instead of failing.
+        if !inMemory { try? container.viewContext.setQueryGenerationFrom(.current) }
+        AppLog.info("persistence ready")
     }
 
     // MARK: - Saving
