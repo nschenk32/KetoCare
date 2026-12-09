@@ -155,7 +155,7 @@ enum BackupService {
 
     /// Restores a backup as a NEW profile (never overwrites existing data).
     @discardableResult
-    static func importBackup(from url: URL, into ctx: NSManagedObjectContext, persistence: PersistenceController = .shared) throws -> Profile {
+    static func importBackup(from url: URL, into ctx: NSManagedObjectContext, persistence: PersistenceController? = nil) throws -> Profile {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         let dec = JSONDecoder()

@@ -14,7 +14,7 @@ enum TemplateLibrary {
     }
 
     static func apply(_ pack: TemplatePack, to profile: Profile, in ctx: NSManagedObjectContext,
-                      persistence: PersistenceController = .shared) {
+                      persistence: PersistenceController? = nil) {
         var settings = profile.settings
         if let s = pack.settings {
             settings.itemSingular = s.itemSingular

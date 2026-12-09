@@ -14,9 +14,12 @@ enum DataService {
     // MARK: Creation helpers
 
     static func make<T: NSManagedObject>(_ type: T.Type, for profile: Profile, in ctx: NSManagedObjectContext,
-                                         persistence: PersistenceController = .shared) -> T {
+                                         persistence: PersistenceController? = nil) -> T {
         let obj = T(context: ctx)
-        if let store = persistence.store(for: profile), store.persistentStoreCoordinator === ctx.persistentStoreCoordinator {
+        // Use the profile's own store; only fall back to the app-wide stack when it has none yet.
+        // (Keeps tests and previews from starting the real app database.)
+        if let store = profile.objectID.persistentStore ?? (persistence ?? .shared).privateStore,
+           store.persistentStoreCoordinator === ctx.persistentStoreCoordinator {
             ctx.assign(obj, to: store)
         }
         obj.setValue(UUID(), forKey: "uuid")
@@ -25,9 +28,9 @@ enum DataService {
     }
 
     @discardableResult
-    static func makeProfile(name: String, in ctx: NSManagedObjectContext, persistence: PersistenceController = .shared) -> Profile {
+    static func makeProfile(name: String, in ctx: NSManagedObjectContext, persistence: PersistenceController? = nil) -> Profile {
         let p = Profile(context: ctx)
-        if let store = persistence.privateStore, store.persistentStoreCoordinator === ctx.persistentStoreCoordinator {
+        if let store = (persistence ?? .shared).privateStore, store.persistentStoreCoordinator === ctx.persistentStoreCoordinator {
             ctx.assign(p, to: store)
         }
         p.uuid = UUID()
@@ -42,7 +45,7 @@ enum DataService {
 
     @discardableResult
     static func makeMetric(name: String, kind: ValueKind, for profile: Profile, in ctx: NSManagedObjectContext,
-                         persistence: PersistenceController = .shared) -> MetricDefinition {
+                         persistence: PersistenceController? = nil) -> MetricDefinition {
         let m = make(MetricDefinition.self, for: profile, in: ctx, persistence: persistence)
         m.profile = profile
         m.name = name
@@ -55,7 +58,7 @@ enum DataService {
 
     @discardableResult
     static func makeItem(name: String, for profile: Profile, in ctx: NSManagedObjectContext,
-                         persistence: PersistenceController = .shared) -> Item {
+                         persistence: PersistenceController? = nil) -> Item {
         let i = make(Item.self, for: profile, in: ctx, persistence: persistence)
         i.profile = profile
         i.name = name
@@ -66,7 +69,7 @@ enum DataService {
 
     @discardableResult
     static func makeTask(title: String, due: Date, for profile: Profile, in ctx: NSManagedObjectContext,
-                         persistence: PersistenceController = .shared) -> CareTask {
+                         persistence: PersistenceController? = nil) -> CareTask {
         let t = make(CareTask.self, for: profile, in: ctx, persistence: persistence)
         t.profile = profile
         t.title = title
@@ -78,7 +81,7 @@ enum DataService {
 
     @discardableResult
     static func makeMode(name: String, for profile: Profile, in ctx: NSManagedObjectContext,
-                         persistence: PersistenceController = .shared) -> ModeDefinition {
+                         persistence: PersistenceController? = nil) -> ModeDefinition {
         let m = make(ModeDefinition.self, for: profile, in: ctx, persistence: persistence)
         m.profile = profile
         m.name = name
