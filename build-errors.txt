@@ -1,0 +1,88 @@
+run: 48195374744  sha: 5d6b0bc2efc9d44404b0d6f6263c650ba379c5b3
+
+--- compiler errors / test failures ---
+
+--- test result summary ---
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "x86_64",
+        "deviceId" : "C15FAC2A-CB46-4F16-B882-3970BD44CFAD",
+        "deviceName" : "iPhone 17 Pro",
+        "modelName" : "iPhone 17 Pro",
+        "osBuildNumber" : "23C54",
+        "osVersion" : "26.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 0,
+      "passedTests" : 24,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "CareLog · Built with macOS 15.7.9",
+  "expectedFailures" : 0,
+  "failedTests" : 0,
+  "finishTime" : 1796776654.757,
+  "passedTests" : 24,
+  "result" : "Passed",
+  "skippedTests" : 0,
+  "startTime" : 1796775775.273,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+
+  ],
+  "title" : "Test - CareLog",
+  "topInsights" : [
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "77% of duration",
+      "text" : "1 longest test run with outlier durations exceeding 1.53s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 24
+}
+
+--- last 60 lines of build log ---
+Writing result bundle at path:
+	/Users/runner/work/KetoCare/KetoCare/TestResults.xcresult
+
+2026-12-09 00:37:18.285 xcodebuild[3284:13142] [MT] IDETestOperationsObserverDebug: 675.682 elapsed -- Testing started completed.
+2026-12-09 00:37:18.294 xcodebuild[3284:13142] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-09 00:37:18.295 xcodebuild[3284:13142] [MT] IDETestOperationsObserverDebug: 675.682 sec, +675.681 sec -- end
+Testing started
+
+--- app log files (inside the simulator) ---
+== /Users/runner/Library/Developer/CoreSimulator/Devices/C15FAC2A-CB46-4F16-B882-3970BD44CFAD/data/Containers/Data/Application/AEA8DBCD-ABA6-427C-900B-77CF40DEFC83/Library/Application Support/CareLogDiagnostics/carelog.log
+2026-12-09T00:35:21Z INFO  persistence init: cloudKit=false inMemory=false extension=false
+2026-12-09T00:35:22Z INFO  store loaded: private.sqlite
+2026-12-09T00:35:22Z INFO  store loaded: shared.sqlite
+2026-12-09T00:35:22Z INFO  persistence ready
+2026-12-09T00:35:22Z INFO  launch (tests: true)
+2026-12-09T00:37:08Z INFO  persistence init: cloudKit=false inMemory=true extension=false
+2026-12-09T00:37:08Z INFO  store loaded: null
+2026-12-09T00:37:08Z INFO  persistence ready
+2026-12-09T00:37:09Z INFO  persistence init: cloudKit=false inMemory=true extension=false
+2026-12-09T00:37:09Z INFO  store loaded: null
+2026-12-09T00:37:09Z INFO  persistence ready
+2026-12-09T00:37:14Z INFO  persistence init: cloudKit=false inMemory=true extension=false
+2026-12-09T00:37:14Z INFO  store loaded: null
+2026-12-09T00:37:14Z INFO  persistence ready
+2026-12-09T00:37:14Z INFO  persistence init: cloudKit=false inMemory=true extension=false
+2026-12-09T00:37:14Z INFO  store loaded: null
+2026-12-09T00:37:14Z INFO  persistence ready
+
+
+--- crash reports ---
+Retired
+
+--- simulator system log (CareLog) ---
+
+--- parsed crash reports ---
